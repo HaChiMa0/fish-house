@@ -1,6 +1,8 @@
-# 剁鱼小馆
+# 剁鱼小馆 · 青瓷厨房
 
 [打开游戏](https://hachima0.github.io/fish-house/)
+
+![青瓷厨房实机截图](assets/preview.png)
 
 用鼠标或触屏对准鱼身下刀。鱼会抬头、卷尾，也会跳到案板的另一侧。观察它的动作，趁它刚落地时切中鱼身中段。
 
@@ -15,7 +17,17 @@
 | 重试 | R |
 | 音效开关 | M |
 | 全屏切换 | F |
+| 青瓷厨房与原厨房切换 | T |
+| 豆包鱼与原版鱼切换 | V |
+
+暂停后也可以分别切换厨房和鱼的外观。
 
 使用支持 WebGL 2 的浏览器。手机建议横屏。游戏无需登录，个人纪录保存在当前浏览器，下载 index.html 即可离线游玩。
+
+## 素材和源码
+
+[assets](assets/) 中的六张 PNG 原图由豆包 Seedream 5.5 生成。01 至 03 是蓝背鲭、薄荷鲈、紫电鲷，04 至 06 是砧板木纹、拉丝不锈钢和青瓷台面。游戏内嵌透明鱼图、三张压缩后的厨房贴图和下刀音效。
+
+[src](src/) 包含场景、鱼身网格和界面。安装 Node.js 后在仓库根目录运行 `npm install` 和 `npm run build`，即可重新生成可离线运行的 `index.html`。替换厨房原图时，请同步更新对应的 `assets/surface4.jpg`、`surface5.jpg` 或 `surface6.jpg`。
 
 游戏使用 [Three.js](https://threejs.org/)，MIT 许可全文附在 index.html 末尾。

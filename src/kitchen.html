@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>剁鱼小馆 · 青瓷厨房</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#184749;color:#fff9e9;font-family:"Microsoft YaHei",sans-serif;font-weight:800;touch-action:none}
+canvas,#ui,#veil{position:fixed;inset:0;width:100%;height:100%}
+#ui{pointer-events:none;--ink:#183438;--gold:#ffcf59}
+.row,button,.icon{display:flex;align-items:center;justify-content:center}
+#brand{position:absolute;left:3%;top:3%;gap:10px;transform:rotate(-3deg);font-weight:900;font-family:"Microsoft YaHei",sans-serif;font-size:clamp(24px,3.2vw,48px);letter-spacing:.02em;text-shadow:1px 3px 0 #112d31,0 5px 12px #041e27a6;-webkit-text-stroke:.022em}
+#brand svg{width:1.55em;filter:drop-shadow(0 3px 1px #143339)}
+#level,.pill,#status,button{background:#102f34ef;box-shadow:0 3px 0 #071e24aa,0 5px 15px #09242e40,inset 0 0 0 1.5px #ffffff32;border-radius:30px}
+#level{position:absolute;top:3.6%;left:50%;transform:translateX(-50%);height:46px;gap:13px;padding:0 20px 0 7px;font-size:18px;white-space:nowrap}
+#num{background:var(--gold);color:#3c301c;padding:6px 14px;font-size:15px;border-radius:25px}
+#dots{display:flex;gap:5px}i{height:7px;width:7px;border-radius:5px;background:#ffffff40}i.on{background:var(--gold)}
+#tools{position:absolute;top:3.6%;right:3%;gap:10px}
+button{cursor:pointer;pointer-events:auto;color:inherit;border:0;font:inherit;width:46px;height:46px;transition:transform .12s}button:hover{transform:translateY(-2px);background:#225252}button:active{transform:translateY(1px)}
+svg{display:block;width:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rush{position:absolute;right:3%;bottom:3.3%;width:auto;height:44px;padding:0 19px;gap:7px;background:#15363a;color:#ffdb78;font-size:16px}
+#rush:hover{background:#204d50}#rush svg{width:17px;fill:currentColor}
+#status{position:absolute;bottom:3.3%;left:3%;padding:11px 19px;gap:10px;font-size:17px;font-variant-numeric:tabular-nums}
+#status svg{color:var(--gold);width:20px}#time{font:700 19px Consolas,monospace}#count{min-width:37px}
+.line{height:17px;width:1px;background:#ffffff40;margin:0 4px}
+#tip{position:absolute;bottom:3.3%;left:50%;transform:translateX(-50%);min-height:44px;gap:9px;white-space:nowrap;font-size:16px;padding:9px 20px;color:#fffae8}#tip svg{color:var(--gold);width:20px}
+#call{position:absolute;transform:translate(-50%,-100%) rotate(-5deg);border-radius:20px;background:#fff9e6;color:#283537;box-shadow:0 3px #70422155;padding:7px 16px;white-space:nowrap;font-size:17px}
+#call:after{content:"";position:absolute;bottom:-9px;left:38%;border:6px solid transparent;border-top:7px solid #fff9e6;transform:rotate(20deg)}
+#call.good{color:#fff;background:#df5026}#call.good:after{border-top-color:#df5026}
+#veil{background:#0e252b88;backdrop-filter:blur(6px);display:grid;place-items:center;pointer-events:auto}
+#card{background:#fff6db;color:var(--ink);border:5px solid #fffdf1;border-radius:30px;box-shadow:0 7px #dcb17b,0 24px 50px #00161977;padding:28px 30px;text-align:center;width:min(390px,90vw)}
+#eyebrow{color:#c65330;font-size:16px;letter-spacing:3px}h1{margin:8px auto 12px;font-size:36px}#score{font-size:17px;line-height:1.8;margin-bottom:20px}#card button{width:100%;height:48px;font-size:18px}#primary{color:white;background:#dc4825;box-shadow:0 4px #b43615;margin-bottom:12px}#secondary{background:none;color:#567070;box-shadow:none;height:32px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:960px){#tip{font-size:13px;padding:7px 12px;min-height:36px}#status{padding:8px 11px;gap:6px}#time{font-size:16px}#rush{height:36px;font-size:14px;padding:0 12px}#brand{gap:5px}#tools{gap:6px}#level{font-size:16px;height:40px;gap:8px;padding-right:12px}#num{padding:5px 10px;font-size:14px}button{width:40px;height:40px}}
+@media(max-width:750px) and (orientation:landscape){#rush{font-size:12px;padding:0 8px}#tip svg,#status svg{display:none}#status{font-size:12px;gap:3px}#time{font-size:13px}#tip{max-width:46vw;white-space:normal;text-align:center}#level{left:49%}#dots{display:none}}
+@media(max-width:640px) and (orientation:portrait){#rush{bottom:11%;height:34px;right:4%}#level{top:11%;height:35px}#brand,#tools{top:2%}#tip,#status{left:50%;right:auto;transform:translateX(-50%);bottom:3%;white-space:nowrap}#status{bottom:11%;left:4%;transform:none;padding:7px 11px;font-size:14px}#time{font-size:16px}}
+@media(max-height:530px) and (orientation:landscape){#rush{bottom:2%;height:32px}#brand{font-size:21px}#tools{gap:4px}#card{padding:12px 20px}h1{font-size:26px}#score{font-size:14px;margin-bottom:8px}#level,#tools,#brand{top:2%}#status,#tip{padding:6px 13px;font-size:13px;min-height:32px;bottom:2%}#time{font-size:14px}#level{height:33px;font-size:14px}#num{font-size:12px}button{width:34px;height:34px}svg{width:18px}}
+@media(max-width:760px){#tools{gap:4px}#tools button{width:33px;height:33px}#tools svg{width:18px}#brand{font-size:21px}#tip{font-size:12px}}
+@media(max-width:540px){#brand{font-size:19px}#brand svg{width:1.45em}}
+@media(max-width:560px) and (orientation:landscape){#level{top:14%}#brand{font-size:18px}}
+.cinema #brand,.cinema #tip,.cinema #sound,.cinema #again{display:none}
+.cinema #tools,.cinema #level{top:1.2%}.cinema #tools{right:1%}.cinema #status,.cinema #rush{bottom:1.2%}
+.cinema #level,.cinema #status,.cinema #rush,.cinema #tools{opacity:.8}
+#portrait{width:190px;max-width:70%;display:block;margin:0 auto;object-fit:contain}
+#choices{display:flex;gap:8px;margin-top:8px}
+#choices button{background:#e9e6cb;color:#285e65;box-shadow:inset 0 0 0 1px #285e6526;height:36px;font-size:14px;padding:0 5px}
+#choices button:hover{background:#dfddbe}
+#credit{font-size:11px;color:#73684d;font-weight:500;margin:10px 0 0}
+#card{max-height:96dvh;overflow-y:auto;touch-action:pan-y}
+@media(max-height:610px){#portrait{display:none}#card{padding:10px 18px}#score{line-height:1.45;margin-bottom:8px}h1{margin:3px 0}}
+</style>
+<body>
+<div id="ui" style="background:radial-gradient(ellipse at 50% 46%, transparent 49%,#06242a33 100%)">
+<div class="row" id="brand"><svg viewBox="0 0 66 54"><circle cx="32" cy="27" r="25" stroke="#ffefd0" stroke-width="2.6" fill="#ed5129"/><g transform="rotate(-16 32 27)" stroke="#fff6db"><path fill="#fff6db" d="M7 26Q24 7 46 24L58 16 55 27 58 38 46 30Q23 46 7 26Z"/><circle cx="18" cy="25" r="3" fill="#143437" stroke="none"/><path d="M26 19Q31 26 26 35M35 21L39 24M35 31L39 28" stroke="#ed5129"/><path d="M27 17L34 12 40 19Z" fill="#fff6db"/></g></svg>剁鱼小馆</div>
+<div id="level" class="row"><span id="num">第 1 关</span><span id="type">蓝背鲭</span><span id="dots"><i class="on"></i><i></i><i></i></span></div>
+<div class="row" id="tools">
+<button id="full" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path id="expand" d="M8 3H3V8M16 3H21V8M8 21H3V16M16 21H21V16"/></svg></button>
+<button id="sound" title="音效 (M)" aria-label="音效"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path id="vol" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/></svg></button>
+<button id="again" title="重玩本关 (R)" aria-label="重玩本关"><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17M4 4V10H10"/></svg></button>
+<button id="pause" title="暂停 (P)" aria-label="暂停"><svg viewBox="0 0 24 24" style="stroke-width:4.5"><path d="M8 5V19M16 5V19"/></svg></button>
+</div>
+<div id="status" class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2H14 M12 2V5M19 7L21 5M12 10V14L15 16"/></svg><span id="time">00:00.0</span><span class="line"></span><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 11L13 2 20 9 10 18Z"/><path d="M11 17L6 22" stroke-width="4"/></svg><span id="count">0 刀</span></div>
+<div class="row pill" id="tip"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6V10"/></svg><span id="hint"></span></div>
+<button id="rush"><svg viewBox="0 0 24 24"><path d="M14 2L3 14H11L9 22L21 9H13Z"/></svg><span id="mode">30 秒挑战</span></button><div id="call" hidden></div>
+<div id="veil" hidden><div id="card"><div id="eyebrow"></div><img id="portrait" alt=""><h1 id="title"></h1><div id="score"></div><button id="primary"></button><button id="secondary">从头挑战</button><div id="choices"><button id="kitchenSwitch">换回原厨房 (T)</button><button id="styleSwitch">换回原版鱼 (V)</button></div><div id="credit">鱼类与厨房贴图由豆包 AI 生成</div></div></div>
+</div><script>/*game*/</script></body></html>
